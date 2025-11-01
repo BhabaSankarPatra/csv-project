@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://cdn.plot.ly/plotly-latest.min.js" charset="utf-8"></script>
+</head>
+<body>
+<h2>Dashboard</h2>
+
+<h3>Summary Statistics</h3>
+{{ table|safe }}
+
+<h3>Bar Chart</h3>
+<div id="bar"></div>
+
+<h3>Line Chart</h3>
+<div id="line"></div>
+
+<script>
+Plotly.newPlot('bar', {{ barJSON|safe }});
+Plotly.newPlot('line', {{ lineJSON|safe }});
+</script>
+
+<br><a href="/upload">Upload New File</a>
+</body>
+</html>
